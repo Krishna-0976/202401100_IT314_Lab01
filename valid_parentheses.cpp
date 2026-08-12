@@ -10,7 +10,7 @@ bool isValid(string s) {
         if (c == '(' || c == '{' || c == '[') {
             st.push(c);
         }
-        else {
+        else if (c == ')' || c == '}' || c == ']') { //Handle Closing Brackets
             if (st.empty())
                 return false;
 
@@ -26,7 +26,7 @@ bool isValid(string s) {
         }
     }
 
-    return true;
+    return st.empty(); //changed from always true to st.empty()
 }
 
 int main() {
